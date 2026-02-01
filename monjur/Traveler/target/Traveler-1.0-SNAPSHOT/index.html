@@ -1,0 +1,54 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Management System | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f0f4f8; margin: 0; padding: 40px; }
+        h1 { text-align: center; color: #0054A6; }
+        .menu { display: flex; justify-content: center; gap: 30px; margin: 30px 0; }
+        .btn { background: #3972f7; color: white; padding: 15px 30px; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 600; }
+        .section { max-width: 500px; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin: 20px auto; display: none; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        .submit-btn { background: #0054A6; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<h1>🌍 Travel Management System</h1>
+
+<!-- Menu Buttons -->
+<div class="menu">
+    <!-- ✅ Traveler button redirects to booking page -->
+    <form action="customerBooking.jsp" method="get" style="display:inline;">
+        <button class="btn">Traveler</button>
+    </form>
+
+    <!-- ✅ Admin button still toggles login section -->
+    <button class="btn" onclick="document.getElementById('adminSection').style.display='block'">Admin</button>
+</div>
+
+<!-- Admin Section -->
+<div id="adminSection" class="section">
+    <h2>Admin Login</h2>
+    <form method="post" action="login.jsp">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+    </form>
+    <p style="text-align:center; margin-top:10px;">
+        Not registered? <a href="adminRegister.jsp">Register here</a>
+    </p>
+</div>
+
+</body>
+</html>
